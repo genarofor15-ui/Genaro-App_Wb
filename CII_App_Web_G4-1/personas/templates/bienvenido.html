@@ -1,0 +1,38 @@
+ {% extends "personas/base.html" %}
+
+ {% block titulo %} Bienvenidos a Sap {% endblock %}
+
+ {% block contenido %}
+
+<div class="container">
+
+    <h1 class="text-center mt-5">Bienvenido al Sistema de Administracion de Persona (SAP)</h1>
+    <p><a href="{% url 'nuevaPersona' %}" class="btn btn-outline-dark">Crear persona</a></p>
+    <p>El Numero  de Personas es: {{no_personas}}</p>
+
+       <table class="table">
+           <thead>
+                <th class="table-success">Id</th>
+                <th class="table-success">Nombre</th>
+                <th class="table-success">Email</th>
+                <th class="table-success">Detalle</th>
+                <th class="table-success">Editar</th>
+                <th class="table-success">Eliminar</th>
+           </thead>
+
+           <tbody>
+                {% for persona in todas_personas %}
+                <tr>
+                    <td class="text-center">{{persona.id}}</td>
+                    <td> {{persona.nombre}} {{persona.apellido}}</td>
+                    <td> {{persona.email}}</td>
+                    <td><a href="{% url 'Detalle' persona.id %}"><i class="fa-solid fa-ellipsis-vertical" style="color: rgb(117, 145, 115);"></i></a></td>
+                    <td><a href="{% url 'editar' persona.id %}"><i class="fa-solid fa-pen-nib" style="color: rgb(117, 145, 115);"></i></a></td>
+                    <td><a href="{% url 'eliminar' persona.id %}" ><i class="fa-solid fa-trash" style="color: rgb(117, 145, 115);"></i></a></td>
+                </tr>
+                {% endfor %}
+           </tbody>
+       </table>
+</div>
+
+ {% endblock %}

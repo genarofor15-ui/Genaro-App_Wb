@@ -1,0 +1,23 @@
+{% extends "personas/base.html" %}
+
+{% block titulo %} Nueva Persona {% endblock %}
+
+ {% block contenido %}
+
+<div class="container fs-5" >
+
+        <h1 class="text-center ">Ingreso de Nueva Persona</h1>
+
+        <p><a href="bienvenido/" class="btn btn-outline-success">Regresar a inicio</a></p>
+
+        <p><a href="{% url 'inicio' %}" class="btn btn-outline-success">Regresar a Inicio Dinamico</a></p>
+
+        <form method="POST">
+            <table>
+                {{formaPersona}}
+            </table>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-success">Enviar</button>
+        </form>
+</div>
+{% endblock %}
